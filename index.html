@@ -4,81 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPAL GALLERY</title>
+
+<!-- فونت‌ها -->
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- آیکون‌ها -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+
 body {
+/* پس‌زمینه کرم روشن مثل کارت */
 background-color: #F9F6F0;
 display: flex; justify-content: center; align-items: center;
 min-height: 100vh; padding: 20px;
-background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
 }
-.container { width: 100%; max-width: 380px; text-align: center; }
+
+.container {
+width: 100%;
+max-width: 400px;
+text-align: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+/* استایل لوگو OPAL */
 .logo {
-font-family: 'Playfair Display', serif; font-size: 48px;
-color: #C9A227; letter-spacing: 4px; margin-bottom: 0px;
-text-transform: uppercase; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+font-family: 'Playfair Display', serif;
+font-size: 56px;
+color: #C9A227; /* رنگ طلایی */
+letter-spacing: 4px;
+margin-bottom: 0px;
+text-transform: uppercase;
+/* افکت درخشش طلایی */
+text-shadow: 1px 1px 2px rgba(0,0,0,0.1), 0 0 10px rgba(212, 175, 55, 0.2);
 }
+
+/* استایل زیرنویس GALLERY */
 .subtitle {
-font-family: 'Playfair Display', serif; font-size: 16px;
-color: #C9A227; letter-spacing: 8px; margin-bottom: 40px; text-transform: uppercase;
+font-family: 'Playfair Display', serif;
+font-size: 16px;
+color: #C9A227;
+letter-spacing: 12px;
+margin-bottom: 50px;
+text-transform: uppercase;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 }
-.links { display: flex; flex-direction: column; gap: 15px; }
-.btn {
-display: flex; align-items: center; justify-content: center;
-gap: 12px; padding: 16px; font-size: 16px; font-weight: 600;
-color: #3E3323; text-decoration: none;
-background: linear-gradient(135deg, #ffffff 0%, #f0e6d2 100%);
-border: 1px solid #D4AF37; border-radius: 12px;
-box-shadow: 0 4px 10px rgba(0,0,0,0.04); transition: all 0.3s ease; cursor: pointer;
+
+/* متن ما را دنبال کنید */
+.follow-text {
+font-size: 18px;
+font-weight: 700;
+color: #A67C00; /* طلایی تیره برای خوانایی بهتر */
+margin-bottom: 25px;
+letter-spacing: 1px;
 }
-.btn:hover {
-transform: translateY(-2px);
-box-shadow: 0 6px 15px rgba(212, 175, 55, 0.2);
-background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+
+.links {
+display: flex;
+flex-direction: column;
+gap: 18px;
+width: 100%;
 }
-.btn i { color: #C9A227; font-size: 22px; }
-.location-options { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
-.location-options.active { display: flex; }
-.sub-btn { padding: 12px; font-size: 14px; background: #F9F6F0; border: 1px dashed #C9A227; }
-.footer { margin-top: 40px; font-size: 12px; color: #8B7355; }
+
+/* دکمه‌های شیشه‌ای (Glassmorphism) */
+.btn-glass {
+display: flex;
+align-items: center;
+justify-content: flex-start;
+gap: 15px;
+padding: 16px 25px;
+font-size: 16px;
+font-weight: 600;
+color: #A67C00; /* متن طلایی */
+text-decoration: none;
+/* افکت شیشه‌ای */
+background: rgba(255, 255, 255, 0.4);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border: 1px solid rgba(212, 175, 55, 0.4);
+border-radius: 16px;
+box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+transition: all 0.3s ease;
+cursor: pointer;
+}
+
+.btn-glass:hover {
+transform: translateY(-3px);
+background: rgba(255, 255, 255, 0.7);
+box-shadow: 0 12px 32px 0 rgba(212, 175, 55, 0.2);
+border: 1px solid rgba(212, 175, 55, 0.8);
+}
+
+/* آیکون‌ها */
+.btn-glass i {
+color: #C9A227; /* آیکون طلایی */
+font-size: 24px;
+width: 30px; /* برای اینکه همه آیکون‌ها تراز باشن */
+text-align: center;
+}
+
+/* بخش لوکیشن */
+.location-container {
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.location-options {
+display: none;
+flex-direction: column;
+gap: 12px;
+margin-top: 10px;
+width: 90%;
+margin-left: auto;
+margin-right: auto;
+}
+
+.location-options.active {
+display: flex;
+}
+
+.sub-btn {
+padding: 12px;
+font-size: 14px;
+background: rgba(255, 255, 255, 0.6);
+border: 1px dashed rgba(212, 175, 55, 0.6);
+border-radius: 12px;
+justify-content: center;
+}
+
+.footer {
+margin-top: 50px;
+font-size: 12px;
+color: #C9A227;
+letter-spacing: 2px;
+opacity: 0.7;
+}
 </style>
 </head>
 <body>
 
 <div class="container">
+<!-- هدر لوگو -->
 <div class="logo">OPAL</div>
 <div class="subtitle">Gallery</div>
 
+<!-- متن راهنما -->
+<div class="follow-text">ما را دنبال کنید</div>
+
 <div class="links">
-<!-- لینک تلگرام -->
-<a href="https://t.me/opal_goldgallery" class="btn" target="_blank">
+<!-- ۱. دکمه تلگرام -->
+<a href="https://t.me/opal_goldgallery" class="btn-glass" target="_blank">
 <i class="fa-brands fa-telegram"></i>
-کانال تلگرام
+کانال ما در تلگرام
 </a>
 
-<!-- لینک ایتا -->
-<a href="https://eitaa.com/diyaargold" class="btn" target="_blank">
-<i class="fa-solid fa-comments"></i>
-کانال ایتا
+<!-- ۲. دکمه ایتا -->
+<a href="https://eitaa.com/diyaargold" class="btn-glass" target="_blank">
+<i class="fa-solid fa-comment-dots"></i>
+کانال ما در ایتا
 </a>
 
-<!-- لوکیشن -->
-<div>
-<div class="btn" onclick="toggleLocation()">
+<!-- ۳. دکمه لوکیشن -->
+<div class="location-container">
+<div class="btn-glass" onclick="toggleLocation()">
 <i class="fa-solid fa-location-dot"></i>
-لوکیشن مغازه
+لوکیشن
 </div>
 
 <div id="loc-options" class="location-options">
-<!-- این دو لینک رو بعدا با لینک نشان و گوگل مپ مغازه عوض کن -->
-<a href="https://nshn.ir/" class="btn sub-btn" target="_blank">
+<!-- لینک نشان -->
+<a href="https://nshn.ir/vbv8DBOxi-cg" class="btn-glass sub-btn" target="_blank">
 مسیریابی با نشان
 </a>
-<a href="https://maps.google.com/" class="btn sub-btn" target="_blank">
+<!-- لینک گوگل مپ -->
+<a href="https://maps.app.goo.gl/et6cXhR4xXCLCqPGA?g_st=ic" class="btn-glass sub-btn" target="_blank">
 
 مسیریابی با گوگل مپ
 </a>
@@ -95,5 +199,6 @@ var options = document.getElementById('loc-options');
 options.classList.toggle('active');
 }
 </script>
+
 </body>
 </html>
